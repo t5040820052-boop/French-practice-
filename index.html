@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD10lEQVR4nO3aP2icBRjH8bveGfNHjdFaY6VDUMG6KBpdRJGgk9JB6tBNN0FbcdJFB52K1EEcRNDZ6uAmQumgiAg6iCCNVKkaYmNs1SSmtZdL4iZS/KV3zb153wufz3bHvbwPd1+e9+7l6nv2Tdfg/+woewCqSxxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHUbPsATp14JHRw8+Ob9npHnz61I+nW1t2umqyOYjEQSQOInEQiYNIHETiIBIHkTiI+uYOaefc3OwVm4NoG26OamrsqE3uHXro7pE7JgZvuXng2qsbw4P11dXawvLq3Nn2C2/OfXvqQtkzXkwc3Zk+etvw4CXW7YefLD73+ul/H145UH/y0bGnHhvbvfPid7vZqO0aaO4aa45d0+j9rJsmjmJN7h06cmh8YvfAxi+r1+tbM09XxFGg/VOjh5+58YpmFT/4ToijKPunRo8cGu9wI1Rycfi1Uoz77xx+7WCnZdRqtUq2IY4C7BxtvPH8TY3+f2tdVnrvgbtGuj2kmpeVbRjHp29NbObwr06cf/zFn3s1TIeqGUf/7z4Ksw03RwV98/3fH3/x12dfL//6e/vMwurgQH38+uY9tw89fO9VU5MjzUY1F4c4CvbLmfYr78x/9PnSf59caa8vnWudnGm9d2zhhrHmwSeuW1kta8CNiKNAP8y2Drw0M3e2vcFrfvuj/fLb81s2Uld85yjK4vLaJcuoOHEU5dV35/u6jJo4CjI7v/LB8YWyp9gscRTi/eMLa+tlD7Fp4ijEsS+Xyx6hB7bhr5XS/0O60l7/7qfK/a3rMtgcvXdyprXS7v+LijiK8OdSJW9pdU8cvbd4bq3sEXpDHL13/oI42O7EQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iOp79k2XPQMVZXMQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIGqWPcDlOHH01rJH6Nrsff03s81BJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcRP8ASouWbeqn6YEAAAAASUVORK5CYII=" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD10lEQVR4nO3aP2icBRjH8bveGfNHjdFaY6VDUMG6KBpdRJGgk9JB6tBNN0FbcdJFB52K1EEcRNDZ6uAmQumgiAg6iCCNVKkaYmNs1SSmtZdL4iZS/KV3zb153wufz3bHvbwPd1+e9+7l6nv2Tdfg/+woewCqSxxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHUbPsATp14JHRw8+Ob9npHnz61I+nW1t2umqyOYjEQSQOInEQiYNIHETiIBIHkTiI+uYOaefc3OwVm4NoG26OamrsqE3uHXro7pE7JgZvuXng2qsbw4P11dXawvLq3Nn2C2/OfXvqQtkzXkwc3Zk+etvw4CXW7YefLD73+ul/H145UH/y0bGnHhvbvfPid7vZqO0aaO4aa45d0+j9rJsmjmJN7h06cmh8YvfAxi+r1+tbM09XxFGg/VOjh5+58YpmFT/4ToijKPunRo8cGu9wI1Rycfi1Uoz77xx+7WCnZdRqtUq2IY4C7BxtvPH8TY3+f2tdVnrvgbtGuj2kmpeVbRjHp29NbObwr06cf/zFn3s1TIeqGUf/7z4Ksw03RwV98/3fH3/x12dfL//6e/vMwurgQH38+uY9tw89fO9VU5MjzUY1F4c4CvbLmfYr78x/9PnSf59caa8vnWudnGm9d2zhhrHmwSeuW1kta8CNiKNAP8y2Drw0M3e2vcFrfvuj/fLb81s2Uld85yjK4vLaJcuoOHEU5dV35/u6jJo4CjI7v/LB8YWyp9gscRTi/eMLa+tlD7Fp4ijEsS+Xyx6hB7bhr5XS/0O60l7/7qfK/a3rMtgcvXdyprXS7v+LijiK8OdSJW9pdU8cvbd4bq3sEXpDHL13/oI42O7EQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iOp79k2XPQMVZXMQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIGqWPcDlOHH01rJH6Nrsff03s81BJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcRP8ASouWbeqn6YEAAAAASUVORK5CYII=" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="法文練習" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#1d4ed8" />
+<title>法文聽力練習</title>
+<style>
+  :root{
+    --bg:#eef1f6; --card:#ffffff; --ink:#14213d; --muted:#5b6b85; --line:#dde4ef;
+    --blue:#1d4ed8; --blue-deep:#173a8f; --red:#d92d20; --green:#12805c;
+    --key:#f4f7fc; --key-active:#dbe7fb; --chip:#eef3fd; --warn-bg:#fff1f0; --ok-bg:#e9f7f1;
+    --shadow:0 18px 50px rgba(20,33,61,.14);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220; --card:#141e33; --ink:#eef3fc; --muted:#9fb0c9; --line:#27354f;
+      --blue:#4f83f1; --blue-deep:#2f5fc4; --red:#ff6b5e; --green:#3ecf9b;
+      --key:#1b2947; --key-active:#2a3f6b; --chip:#1b2947; --warn-bg:#3a1f22; --ok-bg:#14352a;
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--bg); color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    min-height:100dvh;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+  button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .app{max-width:520px;margin:0 auto;padding:14px 16px 22px}
+  @media (min-width:640px){ .app{padding-top:28px} }
+
+  /* ---------- start / summary screens ---------- */
+  .hero{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:24px 22px 22px;box-shadow:var(--shadow);overflow:hidden;position:relative;
+  }
+  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;
+    background:linear-gradient(90deg,#1d4ed8 0 33.3%,#f4f7fc 33.3% 66.6%,#d92d20 66.6% 100%)}
+  .hero h1{font-size:27px;line-height:1.25;margin:6px 0 8px;letter-spacing:.01em}
+  .hero h1 .fr{color:var(--blue)}
+  .hero p{margin:0;color:var(--muted);line-height:1.65;font-size:15.5px}
+  .hero p strong{color:var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+  .step{background:var(--chip);border-radius:16px;padding:12px 10px;text-align:center}
+  .step .n{font-size:22px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+  .step .t{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .group{margin-top:20px}
+  .group>h2{font-size:14px;margin:0 0 9px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+    padding:9px 15px;font-size:15px;font-weight:650;line-height:1.2;text-align:center;
+  }
+  .chip small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip[aria-pressed="true"] small{color:rgba(255,255,255,.82)}
+  .start-btn{
+    width:100%;margin-top:24px;background:var(--blue);color:#fff;border-radius:18px;
+    padding:17px;font-size:18px;font-weight:800;letter-spacing:.04em;
+    box-shadow:0 10px 24px rgba(29,78,216,.32);
+  }
+  .start-btn:active{background:var(--blue-deep);transform:scale(.99)}
+  .note{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6;text-align:center}
+
+  .cheat{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 22px}
+  .cheat h2{font-size:17px;margin:0 0 4px}
+  .cheat .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px;line-height:1.6}
+  .cheat-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+  .cheat-row:first-of-type{border-top:0}
+  .cheat-row .num{font-size:21px;font-weight:800;min-width:44px;font-variant-numeric:tabular-nums}
+  .cheat-row .word{flex:1;min-width:0}
+  .cheat-row .word b{display:block;font-size:15.5px}
+  .cheat-row .word span{font-size:13px;color:var(--muted)}
+  .play{
+    width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--chip);color:var(--blue);
+    display:grid;place-items:center;
+  }
+  .play:active{background:var(--key-active)}
+  .play svg{width:20px;height:20px}
+
+  /* ---------- game screen ---------- */
+  .game{display:none;flex-direction:column;min-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .game.on{display:flex}
+  .topbar{display:flex;align-items:center;gap:10px;padding:2px 2px 10px}
+  .quit{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:17px;color:var(--muted);flex:0 0 40px}
+  .dots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .dot.now{background:var(--blue);transform:scale(1.35)}
+  .dot.ok{background:var(--green)}
+  .dot.bad{background:var(--red)}
+  .scorebox{text-align:right;min-width:74px}
+  .scorebox .s{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+  .scorebox .l{font-size:11.5px;color:var(--muted)}
+  .qmeta{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:2px}
+  .qmeta b{color:var(--ink)}
+
+  .ring-wrap{display:flex;flex-direction:column;align-items:center;padding:6px 0 2px}
+  .ring{position:relative;width:min(168px,42vw);aspect-ratio:1}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring .track{fill:none;stroke:var(--line);stroke-width:10}
+  .ring .bar{fill:none;stroke:var(--blue);stroke-width:10;stroke-linecap:round}
+  .ring.urgent .bar{stroke:var(--red)}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .ring-center .big{font-size:52px;font-weight:850;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .ring.urgent .big{color:var(--red)}
+  .ring-center .unit{font-size:13px;color:var(--muted);font-weight:650;letter-spacing:.14em}
+  .speaker{color:var(--blue);display:none}
+  .speaker svg{width:52px;height:52px}
+  .ring.listening .big,.ring.listening .unit{display:none}
+  .ring.listening .speaker{display:block;animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.65}}
+  .status{min-height:26px;font-size:16.5px;font-weight:700;text-align:center;margin-top:8px}
+  .status .dim{color:var(--muted);font-weight:550}
+
+  .answer{
+    margin:8px auto 0;width:100%;max-width:340px;background:var(--card);border:2px solid var(--line);
+    border-radius:18px;min-height:72px;display:flex;align-items:center;justify-content:center;
+    font-size:42px;font-weight:850;letter-spacing:.14em;font-variant-numeric:tabular-nums;padding:6px 14px;
+  }
+  .answer.empty{color:var(--muted);font-size:16px;font-weight:600;letter-spacing:.06em}
+  .answer.ok{border-color:var(--green);background:var(--ok-bg);color:var(--green)}
+  .answer.bad{border-color:var(--red);background:var(--warn-bg);color:var(--red)}
+  .answer.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+  .feedback{min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;
+    text-align:center;padding:8px 4px 2px;font-size:15.5px;line-height:1.5}
+  .feedback .fr-word{font-weight:800}
+  .feedback .hint{color:var(--muted);font-size:13.5px}
+  .replay-row{display:flex;justify-content:center;padding:2px 0 10px}
+  .replay{
+    display:inline-flex;align-items:center;gap:7px;background:var(--chip);color:var(--blue);
+    border-radius:999px;padding:9px 18px;font-weight:750;font-size:15px;
+  }
+  .replay svg{width:17px;height:17px}
+  .replay:disabled{opacity:.38;cursor:default}
+
+  .keypad{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:4px}
+  .key{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    height:clamp(56px,9.5dvh,72px);font-size:29px;font-weight:750;font-variant-numeric:tabular-nums;
+    display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  }
+  .key:active{background:var(--key-active);transform:scale(.975)}
+  .key.fn{font-size:17px;font-weight:750;color:var(--muted);background:var(--key)}
+  .key.wide{grid-column:span 2}
+  .key:disabled{opacity:.45}
+
+  /* ---------- summary ---------- */
+  .sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  .sum-cell{background:var(--chip);border-radius:16px;padding:14px;text-align:center}
+  .sum-cell .v{font-size:27px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1.15}
+  .sum-cell .l{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .mistakes{margin-top:18px;text-align:left}
+  .mistakes h3{font-size:15px;margin:0 0 6px}
+  .ghost-btn{width:100%;margin-top:12px;border:1.5px solid var(--line);background:var(--card);
+    border-radius:18px;padding:15px;font-size:16px;font-weight:750}
+  .hidden{display:none !important}
+
+  /* ---------- home menu / A1 quiz ---------- */
+  .mode-btn{
+    width:100%;display:flex;align-items:center;gap:16px;text-align:left;
+    background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+    padding:20px 18px;margin-top:14px;box-shadow:0 8px 24px rgba(20,33,61,.08);
+  }
+  .mode-btn:active{transform:scale(.99);background:var(--key)}
+  .mode-ic{
+    flex:0 0 58px;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
+    background:var(--blue);color:#fff;font-weight:850;font-size:19px;letter-spacing:.02em;
+  }
+  .mode-btn.alt .mode-ic{background:var(--red)}
+  .mode-txt{flex:1;min-width:0}
+  .mode-txt b{display:block;font-size:19px;line-height:1.3}
+  .mode-txt span{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:3px}
+  .mode-arrow{color:var(--muted);font-size:22px;flex:0 0 auto}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:6px;background:var(--chip);color:var(--blue);
+    border-radius:999px;padding:8px 16px;font-weight:750;font-size:14.5px;margin:4px 0 10px;
+  }
+  .back-btn:active{background:var(--key-active)}
+  .a1-top{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+  .a1-top .back-btn{margin:0}
+  .a1-prog{flex:1;text-align:center;color:var(--muted);font-size:13.5px}
+  .a1-prog b{color:var(--ink)}
+  .a1-score{text-align:right;min-width:52px;font-weight:800;font-variant-numeric:tabular-nums}
+  .a1-score small{display:block;font-weight:550;color:var(--muted);font-size:11.5px}
+  .listen-btn{
+    width:100%;margin-top:14px;background:var(--blue);color:#fff;border-radius:18px;
+    padding:16px;font-size:17px;font-weight:800;letter-spacing:.03em;
+    box-shadow:0 10px 24px rgba(29,78,216,.28);
+    display:flex;align-items:center;justify-content:center;gap:9px;
+  }
+  .listen-btn svg{width:21px;height:21px;flex:0 0 auto}
+  .listen-btn:active{background:var(--blue-deep)}
+  .listen-btn:disabled{opacity:.45;box-shadow:none}
+  .a1-q{font-size:19px;font-weight:800;line-height:1.45;margin:20px 0 12px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);
+    border-radius:16px;padding:15px 16px;font-size:16.5px;font-weight:650;line-height:1.4;
+    display:flex;gap:11px;align-items:baseline;
+  }
+  .opt .letter{color:var(--blue);font-weight:850;flex:0 0 auto}
+  .opt:active{background:var(--key)}
+  .opt.correct{border-color:var(--green);background:var(--ok-bg);color:var(--green)}
+  .opt.correct .letter{color:var(--green)}
+  .opt.wrong{border-color:var(--red);background:var(--warn-bg);color:var(--red)}
+  .opt.wrong .letter{color:var(--red)}
+  .opt.dim{opacity:.55}
+  .opt:disabled{cursor:default}
+  .a1-fb{margin-top:16px;background:var(--chip);border-radius:16px;padding:15px 16px;line-height:1.65;font-size:15px}
+  .a1-fb .verdict{font-weight:850;font-size:16.5px}
+  .a1-fb .verdict.ok{color:var(--green)}
+  .a1-fb .verdict.bad{color:var(--red)}
+  .a1-fb .transcript{margin-top:9px;font-weight:700}
+  .a1-fb .zh{color:var(--muted);margin-top:3px}
+  .a1-next{margin-top:14px}
+  @media (prefers-reduced-motion: reduce){
+    .ring.listening .speaker,.answer.shake{animation:none}
+    .key:active,.start-btn:active{transform:none}
+  }
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- ===== 首頁選單 ===== -->
+  <section id="screen-home">
+    <div class="hero">
+      <h1>今天練哪一種<span class="fr">聽力</span>？</h1>
+      <p>選一個模式開始。數字練習練反應速度，A1 練習題模擬考試聽力題型。</p>
+      <button class="mode-btn" id="go-number" type="button">
+        <span class="mode-ic">123</span>
+        <span class="mode-txt"><b>法文數字聽力練習</b><span>聽法文數字，3 秒內自己輸入答案，練 70–99 的反應</span></span>
+        <span class="mode-arrow" aria-hidden="true">›</span>
+      </button>
+      <button class="mode-btn alt" id="go-a1" type="button">
+        <span class="mode-ic">A1</span>
+        <span class="mode-txt"><b>法文 A1 聽力練習題</b><span>模擬考試：聽短對話，選出正確答案，每題可重聽 2 次</span></span>
+        <span class="mode-arrow" aria-hidden="true">›</span>
+      </button>
+      <p class="note">請先確認手機沒有靜音、音量有開。</p>
+    </div>
+  </section>
+
+  <!-- ===== 設定 / 開始 ===== -->
+  <section id="screen-start" class="hidden">
+    <div class="hero">
+      <button class="back-btn" id="num-back" type="button">← 回首頁選單</button>
+      <h1>聽法文數字，<span class="fr">3 秒</span>內打出來</h1>
+      <p>按下開始後會唸出一個法文數字。聽完的瞬間開始倒數，你要在時間內用數字鍵盤<strong>自己輸入</strong>正確答案，位數打完立刻自動判定、馬上下一題，練的就是考試聽力要的反應速度。</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t">仔細聽<br>法文數字</div></div>
+        <div class="step"><div class="n">2</div><div class="t">倒數開始<br>立刻輸入</div></div>
+        <div class="step"><div class="n">3</div><div class="t">自動判定<br>馬上下一題</div></div>
+      </div>
+
+      <div class="group">
+        <h2>數字範圍</h2>
+        <div class="chips" id="range-chips" role="group" aria-label="數字範圍"></div>
+      </div>
+      <div class="group">
+        <h2>倒數時間</h2>
+        <div class="chips" id="time-chips" role="group" aria-label="倒數時間"></div>
+      </div>
+      <div class="group">
+        <h2>唸的速度</h2>
+        <div class="chips" id="rate-chips" role="group" aria-label="唸的速度"></div>
+      </div>
+
+      <button class="start-btn" id="start-btn" type="button">開始練習（10 題）</button>
+      <p class="note" id="voice-note">請先確認手機沒有靜音、音量有開。也可以用實體鍵盤打數字；打錯了，在打完最後一位之前按刪除修正。</p>
+    </div>
+
+    <div class="cheat">
+      <h2>先看懂最難的 70–99</h2>
+      <p class="sub">法國法文的 70、80、90 不是新單字，是用加法和乘法拼出來的。點喇叭可以先聽。</p>
+      <div id="cheat-rows"></div>
+    </div>
+  </section>
+
+  <!-- ===== 練習中 ===== -->
+  <section id="screen-game" class="game" aria-label="練習中">
+    <div class="topbar">
+      <button class="quit" id="quit-btn" type="button" aria-label="結束這一輪">✕</button>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="scorebox"><div class="s" id="score">0</div><div class="l">分數</div></div>
+    </div>
+    <div class="qmeta" id="qmeta"></div>
+
+    <div class="ring-wrap">
+      <div class="ring listening" id="ring">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle class="track" cx="80" cy="80" r="70"></circle>
+          <circle class="bar" id="ring-bar" cx="80" cy="80" r="70"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="speaker" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+          </div>
+          <div class="big" id="count-num">3.0</div>
+          <div class="unit">秒</div>
+        </div>
+      </div>
+      <div class="status" id="status" aria-live="polite">仔細聽…</div>
+    </div>
+
+    <div class="answer empty" id="answer">輸入聽到的數字</div>
+
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+
+    <div class="replay-row">
+      <button class="replay" id="replay-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        重聽一次
+      </button>
+    </div>
+
+    <div class="keypad" id="keypad" aria-label="數字鍵盤"></div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section id="screen-summary" class="hidden">
+    <div class="hero">
+      <h1 id="sum-title">這一輪完成</h1>
+      <p id="sum-sub"></p>
+      <div class="sum-grid">
+        <div class="sum-cell"><div class="v" id="sum-acc">–</div><div class="l">正確率</div></div>
+        <div class="sum-cell"><div class="v" id="sum-avg">–</div><div class="l">平均反應時間</div></div>
+        <div class="sum-cell"><div class="v" id="sum-streak">–</div><div class="l">最長連對</div></div>
+        <div class="sum-cell"><div class="v" id="sum-score">–</div><div class="l">總分</div></div>
+      </div>
+      <div class="mistakes" id="mistakes"></div>
+      <button class="start-btn" id="again-btn" type="button">再來 10 題</button>
+      <button class="ghost-btn" id="settings-btn" type="button">調整設定</button>
+    </div>
+  </section>
+
+  <!-- ===== A1 聽力練習題 ===== -->
+  <section id="screen-a1" class="hidden">
+    <div class="hero" id="a1-intro">
+      <button class="back-btn" id="a1-intro-back" type="button">← 回首頁選單</button>
+      <h1>法文 <span class="fr">A1</span> 聽力練習題</h1>
+      <p>模擬考試聽力：一輪 <strong>10 題</strong>，每題先聽一段法文短對話或短句，再從 4 個選項選出正確答案。每題可以<strong>重聽 2 次</strong>，選完立刻看對錯、法文逐字稿和中文翻譯。</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t">聽對話<br>抓關鍵字</div></div>
+        <div class="step"><div class="n">2</div><div class="t">選答案<br>4 選 1</div></div>
+        <div class="step"><div class="n">3</div><div class="t">看逐字稿<br>記住唸法</div></div>
+      </div>
+      <button class="start-btn" id="a1-start" type="button">開始測驗（10 題）</button>
+      <p class="note">題目範圍：自我介紹、時間、價格、天氣、家庭、日常活動、問路、餐廳點餐等 A1 常見情境。</p>
+    </div>
+
+    <div class="hero hidden" id="a1-quiz">
+      <div class="a1-top">
+        <button class="back-btn" id="a1-quiz-back" type="button">← 首頁</button>
+        <div class="a1-prog" id="a1-prog"></div>
+        <div class="a1-score"><span id="a1-score">0</span><small>答對</small></div>
+      </div>
+      <div class="dots" id="a1-dots" aria-hidden="true"></div>
+      <button class="listen-btn" id="a1-listen" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span id="a1-listen-label">聽題目</span>
+      </button>
+      <div class="a1-q" id="a1-question"></div>
+      <div class="opts" id="a1-opts"></div>
+      <div class="a1-fb hidden" id="a1-feedback" aria-live="polite"></div>
+      <button class="start-btn a1-next hidden" id="a1-next" type="button">下一題</button>
+    </div>
+
+    <div class="hero hidden" id="a1-summary">
+      <h1 id="a1-sum-title">測驗完成</h1>
+      <p id="a1-sum-sub"></p>
+      <div class="sum-grid">
+        <div class="sum-cell"><div class="v" id="a1-sum-acc">–</div><div class="l">正確率</div></div>
+        <div class="sum-cell"><div class="v" id="a1-sum-score">–</div><div class="l">答對題數</div></div>
+      </div>
+      <div class="mistakes" id="a1-mistakes"></div>
+      <button class="start-btn" id="a1-again" type="button">再來 10 題</button>
+      <button class="ghost-btn" id="a1-home" type="button">回首頁選單</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- 法文數字拼法（法國法文） ---------------- */
+  var UNITS = ["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf",
+               "dix","onze","douze","treize","quatorze","quinze","seize",
+               "dix-sept","dix-huit","dix-neuf"];
+  var TENS = {20:"vingt",30:"trente",40:"quarante",50:"cinquante",60:"soixante"};
+
+  function under100(n){
+    if (n < 20) return UNITS[n];
+    if (n < 70){
+      var t = Math.floor(n/10)*10, u = n - t;
+      if (u === 0) return TENS[t];
+      if (u === 1) return TENS[t] + " et un";
+      return TENS[t] + "-" + UNITS[u];
+    }
+    if (n < 80){ /* 70-79 = 60 + 10..19 */
+      if (n === 71) return "soixante et onze";
+      return "soixante-" + UNITS[n-60];
+    }
+    if (n === 80) return "quatre-vingts";
+    if (n < 90) return "quatre-vingt-" + UNITS[n-80];        /* 81-89，不加 et */
+    return "quatre-vingt-" + UNITS[n-80];                    /* 90-99 = 80 + 10..19 */
+  }
+  function under1000(n){
+    var h = Math.floor(n/100), r = n % 100, head = "";
+    if (h === 1) head = "cent";
+    else if (h > 1) head = UNITS[h] + " cent" + (r === 0 ? "s" : "");
+    if (r === 0) return head;
+    return (head ? head + " " : "") + under100(r);
+  }
+  function frenchWord(n){
+    if (n === 0) return "zéro";
+    if (n < 1000) return under1000(n);
+    var th = Math.floor(n/1000), r = n % 1000;
+    var head = (th === 1) ? "mille" : UNITS[th] + " mille";
+    if (r === 0) return head;
+    return head + " " + under1000(r);
+  }
+  function breakdown(n){
+    var m = n % 100;
+    if (m >= 70 && m < 80) return "60 + " + (m-60);
+    if (m === 80) return "4 × 20";
+    if (m > 80 && m < 90) return "4 × 20 + " + (m-80);
+    if (m >= 90) return "4 × 20 + " + (m-80);
+    return "";
+  }
+
+  /* ---------------- 設定 ---------------- */
+  var RANGES = [
+    {id:"0-20",    label:"0–20",    sub:"基礎",        min:0,    max:20},
+    {id:"0-99",    label:"0–99",    sub:"考試常用",    min:0,    max:99},
+    {id:"70-99",   label:"70–99",   sub:"最難的一段",  min:70,   max:99},
+    {id:"100-999", label:"100–999", sub:"百位・價格",  min:100,  max:999},
+    {id:"1000+",   label:"1000–9999",sub:"千位・年份", min:1000, max:9999}
+  ];
+  var TIMES = [
+    {sec:3, label:"3 秒", sub:"考試反應"},
+    {sec:5, label:"5 秒", sub:"先練準"},
+    {sec:8, label:"8 秒", sub:"慢慢來"}
+  ];
+  var RATES = [
+    {rate:0.95, label:"正常速度", sub:"接近考試"},
+    {rate:0.72, label:"慢一點",   sub:"聽清楚"}
+  ];
+  var settings = { range:RANGES[1], sec:3, rate:0.95 };
+  var TOTAL = 10;
+
+  function buildChips(elId, items, isActive, onPick, labelOf, subOf){
+    var box = document.getElementById(elId);
+    box.innerHTML = "";
+    items.forEach(function(item){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.setAttribute("aria-pressed", isActive(item) ? "true" : "false");
+      b.innerHTML = labelOf(item) + "<small>" + subOf(item) + "</small>";
+      b.addEventListener("click", function(){ onPick(item); refreshChips(); });
+      box.appendChild(b);
+    });
+  }
+  function refreshChips(){
+    buildChips("range-chips", RANGES,
+      function(r){ return r.id === settings.range.id; },
+      function(r){ settings.range = r; },
+      function(r){ return r.label; }, function(r){ return r.sub; });
+    buildChips("time-chips", TIMES,
+      function(t){ return t.sec === settings.sec; },
+      function(t){ settings.sec = t.sec; },
+      function(t){ return t.label; }, function(t){ return t.sub; });
+    buildChips("rate-chips", RATES,
+      function(r){ return r.rate === settings.rate; },
+      function(r){ settings.rate = r.rate; },
+      function(r){ return r.label; }, function(r){ return r.sub; });
+  }
+  refreshChips();
+
+  /* ---------------- 語音 ---------------- */
+  var frVoice = null, voicesChecked = false;
+  function pickVoice(){
+    if (!("speechSynthesis" in window)) return;
+    var vs = window.speechSynthesis.getVoices() || [];
+    if (!vs.length) return;
+    voicesChecked = true;
+    var fr = vs.filter(function(v){ return /^fr/i.test(v.lang); });
+    if (!fr.length){ frVoice = null; return; }
+    var pref = ["Amélie","Amelie","Thomas","Audrey","Aurélie","Aurelie","Marie","Google français","Google Francais"];
+    for (var i=0;i<pref.length;i++){
+      for (var j=0;j<fr.length;j++){
+        if (fr[j].name.indexOf(pref[i]) !== -1){ frVoice = fr[j]; return; }
+      }
+    }
+    frVoice = fr.filter(function(v){ return /fr[-_]FR/i.test(v.lang); })[0] || fr[0];
+  }
+  if ("speechSynthesis" in window){
+    pickVoice();
+    window.speechSynthesis.onvoiceschanged = function(){
+      pickVoice();
+      if (voicesChecked && !frVoice){
+        document.getElementById("voice-note").textContent =
+          "這台裝置找不到法文語音，會用預設聲音唸，發音可能不準。建議在 iPhone 設定裡下載法文語音（輔助使用 → 語音內容 → 聲音 → 法文）。";
+      }
+    };
+  } else {
+    document.getElementById("voice-note").textContent = "這個瀏覽器不支援語音朗讀，請用 Safari 或 Chrome 開啟。";
+  }
+
+  var speakToken = 0;
+  function speak(text, onDone, rateOverride){
+    var token = ++speakToken;
+    var done = false;
+    function finish(){
+      if (done || token !== speakToken) return;
+      done = true;
+      if (onDone) onDone();
+    }
+    if (!("speechSynthesis" in window)){ setTimeout(finish, 600); return; }
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "fr-FR";
+    if (frVoice) u.voice = frVoice;
+    u.rate = rateOverride || settings.rate;
+    u.pitch = 1;
+    u.onend = finish;
+    u.onerror = finish;
+    /* 保險：有些裝置不觸發 onend，依字數估時間後照樣開始倒數 */
+    var est = Math.min(7000, Math.max(1400, text.length * 115 / (rateOverride || settings.rate) + 700));
+    setTimeout(function(){
+      if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) finish();
+      else setTimeout(finish, 2500);
+    }, est);
+    /* iOS 有時 cancel 後立刻 speak 會被吃掉，稍等一下 */
+    setTimeout(function(){
+      if (token !== speakToken) return;
+      try{ window.speechSynthesis.speak(u); }catch(e){ finish(); }
+    }, 60);
+  }
+  function stopSpeak(){
+    speakToken++;
+    if ("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  }
+
+  /* ---------------- 音效（答完才響，不干擾聽力） ---------------- */
+  var audioCtx = null;
+  function tone(freq, t0, dur, type){
+    if (!audioCtx) return;
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(0.16, audioCtx.currentTime + t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + t0 + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime + t0); o.stop(audioCtx.currentTime + t0 + dur + 0.05);
+  }
+  function sfx(ok){
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (ok){ tone(784,0,.16); tone(1175,.11,.22); }
+      else { tone(196,0,.28,"triangle"); }
+    }catch(e){}
+    if (!ok && navigator.vibrate) navigator.vibrate(120);
+  }
+
+  /* ---------------- 小抄 ---------------- */
+  var CHEAT = [70,71,77,80,81,90,97];
+  (function(){
+    var box = document.getElementById("cheat-rows");
+    CHEAT.forEach(function(n){
+      var row = document.createElement("div");
+      row.className = "cheat-row";
+      row.innerHTML =
+        '<div class="num">' + n + '</div>' +
+        '<div class="word"><b>' + frenchWord(n) + '</b><span>' + breakdown(n) + '</span></div>';
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "play";
+      b.setAttribute("aria-label", "聽 " + n + " 的法文唸法");
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+      b.addEventListener("click", function(){ speak(frenchWord(n)); });
+      row.appendChild(b);
+      box.appendChild(row);
+    });
+  })();
+
+  /* ---------------- 遊戲狀態 ---------------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var CIRC = 2 * Math.PI * 70;
+  $("ring-bar").style.strokeDasharray = CIRC;
+  $("ring-bar").style.strokeDashoffset = 0;
+
+  var game = null;
+  /* phase: listening | answering | replaying | feedback */
+  function newGame(){
+    return {
+      q:0, answer:0, input:"", phase:"listening",
+      score:0, streak:0, bestStreak:0, correct:0,
+      reactions:[], early:0, mistakes:[], results:[],
+      deadline:0, remaining:settings.sec*1000, raf:0, nextTimer:0, replayUsed:false
+    };
+  }
+  function randInt(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+  function pickNumber(prev){
+    var r = settings.range, n, guard = 0;
+    do{
+      if (r.id === "0-99"){
+        var roll = Math.random();
+        if (roll < 0.45) n = randInt(70,99);       /* 加強最難的 70–99 */
+        else if (roll < 0.78) n = randInt(21,69);
+        else n = randInt(0,20);
+      } else {
+        n = randInt(r.min, r.max);
+      }
+      guard++;
+    } while (n === prev && guard < 20);
+    return n;
+  }
+
+  function show(screen){
+    $("screen-home").classList.toggle("hidden", screen !== "home");
+    $("screen-start").classList.toggle("hidden", screen !== "start");
+    $("screen-summary").classList.toggle("hidden", screen !== "summary");
+    $("screen-a1").classList.toggle("hidden", screen !== "a1");
+    $("screen-game").classList.toggle("on", screen === "game");
+    window.scrollTo(0,0);
+  }
+
+  function renderDots(){
+    var box = $("dots"); box.innerHTML = "";
+    for (var i=0;i<TOTAL;i++){
+      var d = document.createElement("span");
+      d.className = "dot" +
+        (game.results[i] === true ? " ok" : game.results[i] === false ? " bad" :
+         (i === game.q ? " now" : ""));
+      box.appendChild(d);
+    }
+  }
+  function renderInput(stateClass){
+    var el = $("answer");
+    el.className = "answer" + (game.input === "" ? " empty" : "") + (stateClass ? " " + stateClass : "");
+    el.textContent = game.input === "" ? "輸入聽到的數字" : game.input;
+  }
+  function setRing(frac, urgent){
+    $("ring-bar").style.strokeDashoffset = CIRC * (1 - Math.max(0, Math.min(1, frac)));
+    $("ring").classList.toggle("urgent", !!urgent);
+  }
+
+  function startRound(){
+    stopSpeak();
+    game = newGame();
+    $("score").textContent = "0";
+    show("game");
+    nextQuestion(-1);
+  }
+
+  function nextQuestion(prev){
+    clearTimeout(game.nextTimer);
+    cancelAnimationFrame(game.raf);
+    game.q = game.results.length;
+    if (game.q >= TOTAL){ finishRound(); return; }
+    game.answer = pickNumber(prev);
+    game.input = "";
+    game.phase = "listening";
+    game.replayUsed = false;
+    game.remaining = settings.sec * 1000;
+    $("qmeta").innerHTML = "第 <b>" + (game.q+1) + "</b> / " + TOTAL + " 題" +
+      (game.streak >= 2 ? "　・　連對 " + game.streak + " 題" : "");
+    $("feedback").innerHTML = "";
+    $("status").innerHTML = "仔細聽… <span class=\"dim\">聽完開始倒數</span>";
+    $("ring").classList.add("listening");
+    $("count-num").textContent = settings.sec.toFixed(1);
+    document.querySelector(".ring-center .unit").textContent = "秒";
+    setRing(1,false);
+    $("replay-btn").disabled = true;
+    renderDots();
+    renderInput();
+    setKeysEnabled(true);
+    speak(frenchWord(game.answer), function(){
+      if (!game || game.phase !== "listening") return;
+      beginCountdown();
+    });
+  }
+
+  function beginCountdown(){
+    game.phase = "answering";
+    game.deadline = performance.now() + game.remaining;
+    $("ring").classList.remove("listening");
+    $("status").textContent = "快輸入！";
+    $("replay-btn").disabled = game.replayUsed;
+    tick();
+  }
+  function tick(){
+    if (!game || game.phase !== "answering") return;
+    var left = game.deadline - performance.now();
+    game.remaining = Math.max(0, left);
+    $("count-num").textContent = (game.remaining/1000).toFixed(1);
+    setRing(game.remaining / (settings.sec*1000), game.remaining <= 1000);
+    if (left <= 0){ onTimeout(); return; }
+    game.raf = requestAnimationFrame(tick);
+  }
+  function pauseCountdown(){
+    cancelAnimationFrame(game.raf);
+    if (game.phase === "answering") game.remaining = Math.max(0, game.deadline - performance.now());
+  }
+
+  function judge(submitted){
+    var ok = submitted !== null && submitted === game.answer;
+    var wasListening = (game.phase === "listening" || game.phase === "replaying");
+    pauseCountdown();
+    stopSpeak();
+    game.phase = "feedback";
+    game.results.push(ok);
+    var word = frenchWord(game.answer);
+    var bd = breakdown(game.answer);
+    var fb = $("feedback");
+
+    if (ok){
+      game.correct++;
+      game.streak++;
+      game.bestStreak = Math.max(game.bestStreak, game.streak);
+      var reaction = null, pts;
+      if (wasListening && game.remaining >= settings.sec*1000){
+        game.early++; pts = 150;
+      } else {
+        reaction = (settings.sec*1000 - game.remaining) / 1000;
+        game.reactions.push(reaction);
+        pts = 100 + Math.round(50 * game.remaining / (settings.sec*1000));
+      }
+      game.score += pts;
+      renderInput("ok");
+      fb.innerHTML = "<span>答對了！" +
+        (reaction !== null ? " 反應 " + reaction.toFixed(1) + " 秒" : " 還沒聽完就答對") +
+        "　<span class=\"fr-word\">" + game.answer + " = " + word + "</span>" +
+        (bd ? " <span class=\"hint\">（" + bd + "）</span>" : "") + "</span>";
+    } else {
+      game.streak = 0;
+      game.mistakes.push({n:game.answer, yours:submitted});
+      renderInput("bad");
+      $("answer").classList.add("shake");
+      fb.innerHTML = "<span>" +
+        (submitted === null ? "時間到！" : "不對，你輸入 " + submitted + "。") +
+        " 正確答案 <span class=\"fr-word\">" + game.answer + " = " + word + "</span>" +
+        (bd ? " <span class=\"hint\">（" + bd + "）</span>" : "") + "</span>";
+    }
+    $("score").textContent = game.score;
+    $("status").textContent = ok ? "很好，下一題來了" : "記住這個唸法";
+    $("ring").classList.remove("listening");
+    $("count-num").textContent = ok ? "✓" : "✕";
+    document.querySelector(".ring-center .unit").textContent = "";
+    setRing(ok ? 1 : 0, !ok);
+    $("replay-btn").disabled = true;
+    setKeysEnabled(false);
+    renderDots();
+    sfx(ok);
+    /* 自動進下一題，不用按任何鍵；答錯多留一點時間看拼法 */
+    game.nextTimer = setTimeout(goNext, ok ? 1000 : 2400);
+  }
+  function goNext(){
+    if (!game || game.phase !== "feedback") return;
+    clearTimeout(game.nextTimer);
+    nextQuestion(game.answer);
+  }
+  function onTimeout(){
+    if (!game || game.phase !== "answering") return;
+    judge(game.input === "" ? null : parseInt(game.input, 10));
+  }
+
+  function finishRound(){
+    stopSpeak();
+    cancelAnimationFrame(game.raf);
+    var acc = Math.round(game.correct / TOTAL * 100);
+    $("sum-title").textContent =
+      acc === 100 ? "全對，反應很快" :
+      acc >= 80 ? "很接近考試狀態了" :
+      acc >= 50 ? "有進步，繼續練 70–99" : "先把 70–99 練熟";
+    $("sum-sub").textContent =
+      "範圍 " + settings.range.label + "、倒數 " + settings.sec + " 秒，共 " + TOTAL + " 題，答對 " + game.correct + " 題" +
+      (game.early ? "，其中 " + game.early + " 題還沒聽完就答對" : "") + "。";
+    $("sum-acc").textContent = acc + "%";
+    if (game.reactions.length){
+      var avg = game.reactions.reduce(function(a,b){return a+b;},0) / game.reactions.length;
+      $("sum-avg").textContent = avg.toFixed(1) + " 秒";
+    } else {
+      $("sum-avg").textContent = game.early ? "聽完前" : "–";
+    }
+    $("sum-streak").textContent = game.bestStreak + " 題";
+    $("sum-score").textContent = game.score;
+
+    var box = $("mistakes");
+    box.innerHTML = "";
+    if (game.mistakes.length){
+      var h = document.createElement("h3");
+      h.textContent = "這幾題再聽一次，記住拼法";
+      box.appendChild(h);
+      game.mistakes.forEach(function(m){
+        var row = document.createElement("div");
+        row.className = "cheat-row";
+        var bd = breakdown(m.n);
+        row.innerHTML =
+          '<div class="num">' + m.n + '</div>' +
+          '<div class="word"><b>' + frenchWord(m.n) + '</b><span>' +
+            (m.yours === null ? "時間到沒輸入" : "你輸入 " + m.yours) +
+            (bd ? "　・　" + bd : "") + '</span></div>';
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "play";
+        b.setAttribute("aria-label", "再聽一次 " + m.n);
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+        b.addEventListener("click", function(){ speak(frenchWord(m.n)); });
+        row.appendChild(b);
+        box.appendChild(row);
+      });
+    }
+    show("summary");
+  }
+
+  /* ---------------- 鍵盤 ---------------- */
+  var keypad = $("keypad");
+  var keyEls = [];
+  function makeKey(label, cls, onTap, aria){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "key" + (cls ? " " + cls : "");
+    b.textContent = label;
+    if (aria) b.setAttribute("aria-label", aria);
+    b.addEventListener("click", onTap);
+    keypad.appendChild(b);
+    keyEls.push(b);
+    return b;
+  }
+  function maxLen(){ return String(settings.range.max).length; }
+  function pressDigit(d){
+    if (!game || game.phase === "feedback") return;
+    if (game.input === "0") game.input = d;
+    else if (game.input.length < maxLen()) game.input += d;
+    else return;
+    renderInput();
+    /* 位數打完立刻自動判定，不用按送出；打完前可用刪除修正 */
+    if (game.input.length >= String(game.answer).length){
+      judge(parseInt(game.input, 10));
+    }
+  }
+  function pressDelete(){
+    if (!game || game.phase === "feedback") return;
+    game.input = game.input.slice(0,-1);
+    renderInput();
+  }
+  function pressSubmit(){
+    if (!game || game.phase === "feedback" || game.input === "") return;
+    judge(parseInt(game.input, 10));
+  }
+  ["1","2","3","4","5","6","7","8","9"].forEach(function(d){
+    makeKey(d, "", function(){ pressDigit(d); });
+  });
+  makeKey("刪除", "fn", pressDelete, "刪除最後一位");
+  makeKey("0", "wide", function(){ pressDigit("0"); });
+
+  function setKeysEnabled(on){
+    keyEls.forEach(function(b){ b.disabled = !on; });
+    if (on && game) renderInput();
+  }
+
+  document.addEventListener("keydown", function(e){
+    if (!$("screen-game").classList.contains("on") || !game) return;
+    if (/^[0-9]$/.test(e.key)){ pressDigit(e.key); }
+    else if (e.key === "Backspace"){ e.preventDefault(); pressDelete(); }
+    else if (e.key === "Enter"){
+      e.preventDefault();
+      if (game.phase === "feedback") goNext(); else pressSubmit();
+    }
+  });
+
+  /* 判定後點答案或說明可立刻跳下一題，不必等自動跳轉 */
+  $("feedback").addEventListener("click", function(){ if (game && game.phase === "feedback") goNext(); });
+  $("answer").addEventListener("click", function(){ if (game && game.phase === "feedback") goNext(); });
+
+  /* ---------------- 按鈕 ---------------- */
+  $("start-btn").addEventListener("click", startRound);
+  $("again-btn").addEventListener("click", startRound);
+  $("settings-btn").addEventListener("click", function(){ stopSpeak(); show("start"); });
+  $("quit-btn").addEventListener("click", function(){
+    if (game){ clearTimeout(game.nextTimer); cancelAnimationFrame(game.raf); }
+    stopSpeak();
+    game = null;
+    show("start");
+  });
+  $("replay-btn").addEventListener("click", function(){
+    if (!game || game.phase !== "answering" || game.replayUsed) return;
+    game.replayUsed = true;
+    pauseCountdown();
+    game.phase = "replaying";
+    $("replay-btn").disabled = true;
+    $("ring").classList.add("listening");
+    $("status").innerHTML = "再聽一次… <span class=\"dim\">倒數暫停</span>";
+    speak(frenchWord(game.answer), function(){
+      if (!game || game.phase !== "replaying") return;
+      $("ring").classList.remove("listening");
+      beginCountdown();
+    });
+  });
+
+  /* ---------------- 首頁選單 ---------------- */
+  function goHome(){ stopSpeak(); show("home"); }
+  $("go-number").addEventListener("click", function(){ show("start"); });
+  $("go-a1").addEventListener("click", function(){
+    stopSpeak(); show("a1"); a1Panel("intro");
+  });
+  $("num-back").addEventListener("click", goHome);
+
+  /* ---------------- A1 聽力練習題 ----------------
+     每題：[聽力原文, 問題, [4 個選項], 正確選項序號, 中文翻譯] */
+  var A1_BANK = [
+    ["Bonjour, je m'appelle Marie. J'ai vingt-cinq ans et j'habite à Lyon.",
+     "Où habite Marie ?", ["À Paris","À Lyon","À Marseille","À Lille"], 1,
+     "你好，我叫 Marie，25 歲，住在里昂。"],
+    ["Excusez-moi, quelle heure est-il ? — Il est neuf heures et demie.",
+     "Quelle heure est-il ?", ["Huit heures et demie","Neuf heures","Neuf heures et demie","Dix heures et demie"], 2,
+     "不好意思，現在幾點？— 九點半。"],
+    ["Ce pain coûte deux euros cinquante.",
+     "Combien coûte le pain ?", ["1,50 €","2,05 €","2,50 €","5,20 €"], 2,
+     "這個麵包 2.50 歐元。"],
+    ["Aujourd'hui, il fait froid et il pleut à Paris.",
+     "Quel temps fait-il à Paris ?", ["Il fait chaud et beau.","Il neige.","Il fait froid et il pleut.","Il y a du soleil."], 2,
+     "今天巴黎很冷，而且在下雨。"],
+    ["Je m'appelle Karim. J'ai deux frères et une sœur.",
+     "Combien de frères Karim a-t-il ?", ["Un frère","Deux frères","Trois frères","Quatre frères"], 1,
+     "我叫 Karim，我有兩個兄弟和一個姊妹。"],
+    ["Je m'appelle Sophie. Je me lève à six heures et je pars au travail à sept heures.",
+     "À quelle heure Sophie part-elle au travail ?", ["À six heures","À sept heures","À huit heures","À neuf heures"], 1,
+     "我叫 Sophie，我 6 點起床，7 點出門上班。"],
+    ["Pardon, où est la gare ? — Allez tout droit, puis tournez à gauche. La gare est devant la poste.",
+     "Où est la gare ?", ["Devant la poste","Derrière l'école","À côté du parc","Près du marché"], 0,
+     "不好意思，車站在哪裡？— 直走，然後左轉。車站在郵局前面。"],
+    ["Bonjour, je voudrais un café et un croissant, s'il vous plaît. — Bien sûr, monsieur.",
+     "Que commande le client ?", ["Un thé et un pain","Un café et un croissant","Un jus et un gâteau","Un café et un sandwich"], 1,
+     "你好，我要一杯咖啡和一個可頌。— 好的，先生。"],
+    ["J'ai rendez-vous chez le médecin mardi à quinze heures.",
+     "Quel jour est le rendez-vous ?", ["Lundi","Mardi","Jeudi","Vendredi"], 1,
+     "我星期二下午 3 點約了看醫生。"],
+    ["Cette robe rouge coûte quarante euros.",
+     "De quelle couleur est la robe ?", ["Bleue","Verte","Rouge","Noire"], 2,
+     "這件紅色洋裝 40 歐元。"],
+    ["Je m'appelle Lucas. Je vais à l'école en bus tous les jours.",
+     "Comment Lucas va-t-il à l'école ?", ["En train","À pied","En voiture","En bus"], 3,
+     "我叫 Lucas，我每天搭公車去學校。"],
+    ["Quel âge as-tu ? — J'ai dix-huit ans. Mon anniversaire est en mai.",
+     "En quel mois est son anniversaire ?", ["En avril","En mai","En juin","En juillet"], 1,
+     "你幾歲？— 我 18 歲，我的生日在 5 月。"],
+    ["Je m'appelle Emma. J'aime beaucoup le fromage, mais je n'aime pas le poisson.",
+     "Qu'est-ce qu'Emma n'aime pas ?", ["Le fromage","Le poisson","Le pain","Les fruits"], 1,
+     "我叫 Emma，我很喜歡起司，但不喜歡魚。"],
+    ["Bonjour, je voudrais une chambre pour deux nuits. — D'accord, c'est la chambre numéro douze, au premier étage.",
+     "Pour combien de nuits est la chambre ?", ["Une nuit","Deux nuits","Trois nuits","Quatre nuits"], 1,
+     "你好，我要一間房，住兩個晚上。— 好的，是 12 號房，在一樓。"],
+    ["Mon père est professeur et ma mère est infirmière.",
+     "Que fait sa mère ?", ["Elle est professeure.","Elle est médecin.","Elle est infirmière.","Elle est vendeuse."], 2,
+     "我爸爸是老師，媽媽是護理師。"],
+    ["Je m'appelle Hugo. Le samedi, je joue au football avec mes amis dans le parc.",
+     "Où Hugo joue-t-il au football ?", ["À l'école","Dans le parc","À la maison","Au stade"], 1,
+     "我叫 Hugo，星期六我和朋友在公園踢足球。"],
+    ["Tu veux venir dîner chez moi vendredi soir ? — Oui, avec plaisir ! À quelle heure ? — À vingt heures.",
+     "À quelle heure est le dîner ?", ["À dix-huit heures","À dix-neuf heures","À vingt heures","À vingt et une heures"], 2,
+     "你星期五晚上要來我家吃晚餐嗎？— 好啊！幾點？— 晚上 8 點。"],
+    ["Le train pour Bordeaux part à onze heures quinze, quai numéro trois.",
+     "De quel quai part le train ?", ["Quai numéro deux","Quai numéro trois","Quai numéro quatre","Quai numéro cinq"], 1,
+     "往波爾多的火車 11 點 15 分出發，在 3 號月台。"],
+    ["Je m'appelle Yuki, je viens du Japon et je parle japonais et un peu français.",
+     "D'où vient Yuki ?", ["De Chine","Du Japon","De Corée","Du Vietnam"], 1,
+     "我叫 Yuki，我來自日本，我會說日文和一點法文。"],
+    ["Mon appartement a trois pièces : un salon, une cuisine et une chambre.",
+     "Combien de pièces a l'appartement ?", ["Deux pièces","Trois pièces","Quatre pièces","Cinq pièces"], 1,
+     "我的公寓有三個房間：客廳、廚房和臥室。"],
+    ["Je voudrais un kilo de pommes et cinq oranges, s'il vous plaît.",
+     "Combien d'oranges veut la personne ?", ["Trois oranges","Quatre oranges","Cinq oranges","Six oranges"], 2,
+     "我要一公斤蘋果和五顆柳橙，謝謝。"],
+    ["Je m'appelle Léa. À l'école, ma matière préférée, c'est les mathématiques. Je n'aime pas l'histoire.",
+     "Quelle est la matière préférée de Léa ?", ["L'histoire","Les mathématiques","Le français","La géographie"], 1,
+     "我叫 Léa，在學校我最喜歡的科目是數學，我不喜歡歷史。"],
+    ["Bonjour docteur, j'ai mal à la tête et je suis très fatigué. — Vous devez vous reposer et boire beaucoup d'eau.",
+     "Où a-t-il mal ?", ["Au ventre","Au dos","À la tête","À la gorge"], 2,
+     "醫生你好，我頭痛，而且很累。— 你要休息，多喝水。"],
+    ["On va au cinéma ce soir ? Le film commence à dix-neuf heures trente. — D'accord, rendez-vous devant le cinéma à dix-neuf heures.",
+     "À quelle heure commence le film ?", ["À dix-neuf heures","À dix-neuf heures trente","À vingt heures","À vingt heures trente"], 1,
+     "我們今晚去看電影嗎？電影 7 點半開始。— 好，7 點在電影院前面見。"],
+    ["Demain, il va faire beau et chaud, avec du soleil toute la journée.",
+     "Quel temps va-t-il faire demain ?", ["Il va pleuvoir.","Il va neiger.","Il va faire beau et chaud.","Il va faire froid."], 2,
+     "明天天氣晴朗炎熱，整天都有太陽。"],
+    ["Je m'appelle Nadia. Je travaille du lundi au vendredi, de neuf heures à dix-sept heures. Le week-end, je me repose.",
+     "Quels jours Nadia travaille-t-elle ?", ["Le samedi et le dimanche","Tous les jours","Du lundi au vendredi","Du mardi au samedi"], 2,
+     "我叫 Nadia，我星期一到星期五工作，早上 9 點到下午 5 點。週末我休息。"],
+    ["Excusez-moi, j'ai perdu mon sac noir dans le bus. — Ne vous inquiétez pas, allez au bureau des objets trouvés.",
+     "Qu'est-ce que la personne a perdu ?", ["Un téléphone","Des clés","Un manteau","Un sac noir"], 3,
+     "不好意思，我把黑色包包忘在公車上了。— 別擔心，去失物招領處。"],
+    ["Je m'appelle Pierre. Le matin, je bois un café et je mange deux tartines avec de la confiture.",
+     "Que boit Pierre le matin ?", ["Un thé","Un café","Un jus d'orange","Du lait"], 1,
+     "我叫 Pierre，早上我喝咖啡，吃兩片塗果醬的麵包。"],
+    ["Pardon, où est la pharmacie ? — Tournez à droite au feu, la pharmacie est à côté de la boulangerie.",
+     "La pharmacie est à côté de quoi ?", ["De la gare","De l'école","De la boulangerie","Du marché"], 2,
+     "不好意思，藥局在哪裡？— 在紅綠燈右轉，藥局在麵包店旁邊。"],
+    ["Un billet de cinéma coûte neuf euros pour les adultes et six euros pour les enfants.",
+     "Combien coûte un billet pour un enfant ?", ["6 €","9 €","12 €","15 €"], 0,
+     "電影票成人 9 歐元，小孩 6 歐元。"],
+    ["Je m'appelle Anna. J'ai un petit chat blanc. Il s'appelle Minou et il a deux ans.",
+     "Comment s'appelle le chat d'Anna ?", ["Milo","Minou","Léo","Félix"], 1,
+     "我叫 Anna，我有一隻白色小貓，牠叫 Minou，兩歲了。"],
+    ["Je m'appelle Thomas. Je fais du sport trois fois par semaine : le lundi, le mercredi et le vendredi.",
+     "Combien de fois par semaine Thomas fait-il du sport ?", ["Une fois","Deux fois","Trois fois","Quatre fois"], 2,
+     "我叫 Thomas，我一週運動三次：星期一、三、五。"],
+    ["Je m'appelle Sara. J'habite à Bruxelles, en Belgique, depuis deux ans.",
+     "Dans quel pays habite Sara ?", ["En France","Au Canada","En Suisse","En Belgique"], 3,
+     "我叫 Sara，我住在比利時布魯塞爾，已經兩年了。"],
+    ["Bonjour, je voudrais un rendez-vous samedi matin. — Samedi, nous sommes complets. Dimanche matin, ça vous va ? — Oui, parfait.",
+     "Quel jour est le rendez-vous finalement ?", ["Vendredi","Samedi","Dimanche","Lundi"], 2,
+     "你好，我想約星期六早上。— 星期六滿了，星期日早上可以嗎？— 可以，很好。"],
+    ["Je cherche un pantalon bleu, taille quarante-deux. — Voici, les cabines sont là-bas.",
+     "Quelle taille cherche la personne ?", ["La taille 38","La taille 40","La taille 42","La taille 44"], 2,
+     "我在找一條藍色長褲，42 號。— 在這裡，試衣間在那邊。"],
+    ["En été, nous allons à la mer avec les enfants. Nous aimons nager et jouer sur la plage.",
+     "Où vont-ils en été ?", ["À la montagne","À la mer","À la campagne","En ville"], 1,
+     "夏天我們帶小孩去海邊，我們喜歡游泳和在沙灘玩。"],
+    ["Le voyage en avion dure deux heures. Nous arrivons à Rome à midi.",
+     "À quelle heure arrivent-ils à Rome ?", ["À dix heures","À midi","À quatorze heures","À minuit"], 1,
+     "飛機航程兩小時，我們中午抵達羅馬。"],
+    ["L'addition, s'il vous plaît. — Voilà, ça fait vingt-trois euros. — Je paie par carte.",
+     "Comment paie la personne ?", ["En espèces","Par carte","Par chèque","Plus tard"], 1,
+     "請給我帳單。— 好的，一共 23 歐元。— 我刷卡。"],
+    ["Ouvrez vos livres à la page vingt-cinq et lisez le texte.",
+     "À quelle page faut-il ouvrir le livre ?", ["Page 15","Page 25","Page 35","Page 45"], 1,
+     "把課本翻到第 25 頁，讀這篇文章。"],
+    ["Nous avons trois enfants : deux filles et un garçon.",
+     "Combien de filles ont-ils ?", ["Une fille","Deux filles","Trois filles","Quatre filles"], 1,
+     "我們有三個小孩：兩個女兒和一個兒子。"]
+  ];
+  var A1_TOTAL = 10, A1_RATE = 0.88;
+  var a1 = null;
+
+  function shuffled(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function a1Panel(name){
+    $("a1-intro").classList.toggle("hidden", name !== "intro");
+    $("a1-quiz").classList.toggle("hidden", name !== "quiz");
+    $("a1-summary").classList.toggle("hidden", name !== "summary");
+    window.scrollTo(0,0);
+  }
+  function startA1(){
+    stopSpeak();
+    var picked = shuffled(A1_BANK).slice(0, A1_TOTAL).map(function(item){
+      var opts = shuffled(item[2].map(function(text, idx){
+        return { text:text, ok: idx === item[3] };
+      }));
+      return { audio:item[0], q:item[1], opts:opts, zh:item[4] };
+    });
+    a1 = { items:picked, i:0, score:0, results:[], mistakes:[],
+           replays:2, answered:false };
+    show("a1");
+    a1Panel("quiz");
+    renderA1();
+    playA1();
+  }
+  function curA1(){ return a1.items[a1.i]; }
+  function playA1(){ speak(curA1().audio, null, A1_RATE); }
+  function updateListenBtn(){
+    var btn = $("a1-listen"), label = $("a1-listen-label");
+    if (a1.answered){
+      btn.disabled = false;
+      label.textContent = "再聽一次（看著逐字稿）";
+    } else if (a1.replays > 0){
+      btn.disabled = false;
+      label.textContent = "重聽一次（還可重聽 " + a1.replays + " 次）";
+    } else {
+      btn.disabled = true;
+      label.textContent = "重聽次數用完了";
+    }
+  }
+  function renderA1(){
+    var item = curA1();
+    a1.replays = 2;
+    a1.answered = false;
+    $("a1-prog").innerHTML = "第 <b>" + (a1.i + 1) + "</b> / " + A1_TOTAL + " 題";
+    $("a1-score").textContent = a1.score;
+    var dots = $("a1-dots"); dots.innerHTML = "";
+    for (var i = 0; i < A1_TOTAL; i++){
+      var d = document.createElement("span");
+      d.className = "dot" +
+        (a1.results[i] === true ? " ok" : a1.results[i] === false ? " bad" :
+         (i === a1.i ? " now" : ""));
+      dots.appendChild(d);
+    }
+    $("a1-question").textContent = item.q;
+    var box = $("a1-opts"); box.innerHTML = "";
+    item.opts.forEach(function(opt, idx){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt";
+      b.innerHTML = '<span class="letter">' + "ABCD"[idx] + '</span><span></span>';
+      b.lastChild.textContent = opt.text;
+      b.addEventListener("click", function(){ answerA1(idx); });
+      box.appendChild(b);
+    });
+    $("a1-feedback").classList.add("hidden");
+    $("a1-feedback").innerHTML = "";
+    $("a1-next").classList.add("hidden");
+    updateListenBtn();
+  }
+  function answerA1(idx){
+    if (!a1 || a1.answered) return;
+    a1.answered = true;
+    stopSpeak();
+    var item = curA1();
+    var ok = item.opts[idx].ok;
+    a1.results.push(ok);
+    if (ok) a1.score++;
+    else a1.mistakes.push({ item:item, yours:item.opts[idx].text });
+    $("a1-score").textContent = a1.score;
+    var btns = $("a1-opts").children;
+    for (var i = 0; i < btns.length; i++){
+      btns[i].disabled = true;
+      if (item.opts[i].ok) btns[i].classList.add("correct");
+      else if (i === idx) btns[i].classList.add("wrong");
+      else btns[i].classList.add("dim");
+    }
+    var correctText = item.opts.filter(function(o){ return o.ok; })[0].text;
+    var fb = $("a1-feedback");
+    fb.innerHTML =
+      '<div class="verdict ' + (ok ? "ok" : "bad") + '">' +
+        (ok ? "✓ 答對了！" : "✕ 答錯了，正確答案：" + correctText) + "</div>" +
+      '<div class="transcript"></div><div class="zh"></div>';
+    fb.querySelector(".transcript").textContent = item.audio;
+    fb.querySelector(".zh").textContent = item.zh;
+    fb.classList.remove("hidden");
+    var next = $("a1-next");
+    next.textContent = (a1.i + 1 >= A1_TOTAL) ? "看結果" : "下一題";
+    next.classList.remove("hidden");
+    /* 更新進度點 */
+    var dots = $("a1-dots").children;
+    if (dots[a1.i]) dots[a1.i].className = "dot " + (ok ? "ok" : "bad");
+    updateListenBtn();
+    sfx(ok);
+  }
+  function finishA1(){
+    stopSpeak();
+    var acc = Math.round(a1.score / A1_TOTAL * 100);
+    $("a1-sum-title").textContent =
+      acc === 100 ? "全對，A1 聽力很穩" :
+      acc >= 80 ? "很接近考試狀態了" :
+      acc >= 50 ? "有進步，錯的題目再聽一次" : "先把錯的題目聽熟";
+    $("a1-sum-sub").textContent =
+      "共 " + A1_TOTAL + " 題，答對 " + a1.score + " 題。";
+    $("a1-sum-acc").textContent = acc + "%";
+    $("a1-sum-score").textContent = a1.score + " / " + A1_TOTAL;
+    var box = $("a1-mistakes");
+    box.innerHTML = "";
+    if (a1.mistakes.length){
+      var h = document.createElement("h3");
+      h.textContent = "答錯的題目，再聽一次";
+      box.appendChild(h);
+      a1.mistakes.forEach(function(m){
+        var row = document.createElement("div");
+        row.className = "cheat-row";
+        var correctText = m.item.opts.filter(function(o){ return o.ok; })[0].text;
+        row.innerHTML =
+          '<div class="word"><b></b><span></span></div>';
+        row.querySelector("b").textContent = m.item.q + " → " + correctText;
+        row.querySelector("span").textContent =
+          "你選了「" + m.yours + "」・" + m.item.zh;
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "play";
+        b.setAttribute("aria-label", "再聽一次這題");
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+        b.addEventListener("click", function(){ speak(m.item.audio, null, A1_RATE); });
+        row.appendChild(b);
+        box.appendChild(row);
+      });
+    }
+    a1Panel("summary");
+  }
+  $("a1-start").addEventListener("click", startA1);
+  $("a1-again").addEventListener("click", startA1);
+  $("a1-intro-back").addEventListener("click", goHome);
+  $("a1-quiz-back").addEventListener("click", goHome);
+  $("a1-home").addEventListener("click", goHome);
+  $("a1-listen").addEventListener("click", function(){
+    if (!a1) return;
+    if (a1.answered){ playA1(); return; }
+    if (a1.replays <= 0) return;
+    a1.replays--;
+    updateListenBtn();
+    playA1();
+  });
+  $("a1-next").addEventListener("click", function(){
+    if (!a1 || !a1.answered) return;
+    stopSpeak();
+    a1.i++;
+    if (a1.i >= A1_TOTAL){ finishA1(); return; }
+    renderA1();
+    playA1();
+  });
+})();
+</script>
+</body>
+</html>
